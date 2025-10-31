@@ -1,6 +1,5 @@
 import torch
 from isaaclab.assets import Articulation
-from isaacsim.core.utils.prims import XFormPrim
 
 from .base import Task
 from .utils import resolve_target_label
@@ -14,7 +13,7 @@ class LiftCubeTask(Task):
     def __init__(
         self,
         robot: Articulation,
-        target_prim: XFormPrim,
+        target_prim: any,
         device: torch.device,
         dtype: torch.dtype,
     ):
@@ -25,7 +24,7 @@ class LiftCubeTask(Task):
             robot=robot,
             target_prim=target_prim,
             name=f"lift_{self._target_label}",
-            target=self._compute_target(),
+            joint_target=self._compute_target(),
             position_tolerance=0.02,
             velocity_tolerance=0.05,
         )
